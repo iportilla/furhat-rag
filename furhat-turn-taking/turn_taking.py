@@ -68,6 +68,8 @@ class Turn:
         self.interrupted = False
         self.stop = threading.Event()      # set on barge-in: stop generating and speaking
         self.finished = False
+        self.generating = True             # furhat mode: the LLM is still writing
+        self.pending = 0                   # furhat mode: sentences sent but not finished speaking
 
     def mark(self, name):
         self.marks.setdefault(name, round(time.monotonic() - self.t0, 2))  # keep the first time only
@@ -252,6 +254,7 @@ async def run_furhat(args, settings):
         async def speak(turn, text):
             state["n"] += 1
             kind = "filler" if text == FILLER else "answer"
+            turn.pending += 1
             await send({"type": "request.speak.text", "text": text, "abort": False,
                         "request_id": f"{turn.id}-{kind}-{state['n']}"})
 
@@ -270,7 +273,12 @@ async def run_furhat(args, settings):
                 await asyncio.to_thread(generate, question, history, turn, on_sentence, turn.stop, args.stream)
             except Exception as e:
                 print(f"(Ollama error: {e})")
+            turn.generating = False
             history.extend([{"role": "user", "content": question}, {"role": "assistant", "content": turn.answer}])
+
+        def active(turn):
+            """Is the robot still busy with this turn: thinking, or with sentences left to say?"""
+            return turn is not None and not turn.stop.is_set() and (turn.generating or turn.pending > 0)
 
         # Listen continuously. With barge-in, keep listening while the robot talks.
         await send({"type": "request.listen.start", "partial": False, "concat": True,
@@ -294,9 +302,13 @@ async def run_furhat(args, settings):
                         turn.mark("first_answer_speech")
             elif kind == "response.speak.end":
                 state["speaking"] = False
+                if turn and str(event.get("request_id") or "").startswith(turn.id + "-"):
+                    turn.pending -= 1
                 if done.is_set() and event.get("request_id") in ("bye", None):
                     break
-            elif kind == "response.hear.start" and state["speaking"] and args.barge_in:
+            elif kind == "response.hear.start" and args.barge_in and (
+                    state["speaking"] or active(turn)):
+                # The user cut in while the robot was talking, between sentences, or still thinking
                 await send({"type": "request.speak.stop"})
                 if turn:
                     turn.stop.set()
@@ -308,6 +320,7 @@ async def run_furhat(args, settings):
                 if not text:
                     continue
                 if turn:
+                    turn.stop.set()             # a new question replaces any unfinished answer
                     turn.report()               # close the previous turn
                     state["turn"] = None
                 print(f"You: {text}")

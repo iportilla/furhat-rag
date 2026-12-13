@@ -107,7 +107,7 @@ furhat-ollama-skill/
 
 You need:
 
-- **Java** (any recent JDK; built and tested with Java 23). Check with `java -version`.
+- **Java 17 to 23** (built and tested with Java 23; the Gradle version used here doesn't run on newer Java). Check with `java -version`.
 - **Ollama** with two models:
   ```bash
   ollama pull llama3.2

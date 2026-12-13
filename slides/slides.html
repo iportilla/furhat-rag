@@ -38,7 +38,7 @@
 <p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F08A4B">Lab E · Furhat GenAI lab</p>
 <div style="display:flex;flex-direction:column;gap:32px;width:1000px">
 <h1 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:120px;font-weight:700;line-height:1.05;color:#F7F5F0">Voice RAG Avatar</h1>
-<p style="font-size:44px;line-height:1.3;color:#C9D3E6">Talk to your documents with Streamlit and OpenAI</p>
+<p style="font-size:44px;line-height:1.3;color:#C9D3E6">Talk to your documents, then put them on Furhat</p>
 </div>
 <p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#C9D3E6">github.com/iportilla/furhat-rag</p>
 <aside>Welcome. In this lab we build a small web app that lets you upload documents and then ask questions about them out loud. An animated avatar answers by voice, using only what is in your documents. Everything is in one Python file, so you can read all of it in a single sitting.</aside>
@@ -432,18 +432,18 @@
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;background:#FFFDF9;border:1px solid #E4DFD5;border-radius:20px;padding:32px">
 <h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:600">Go offline</h3>
-<p style="font-size:26px;line-height:1.4;color:#4A5568">Swap OpenAI for Ollama chat and embed.</p>
+<p style="font-size:26px;line-height:1.4;color:#4A5568">Swap OpenAI for Ollama. Part 2 shows how.</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;background:#14213D;border-radius:20px;padding:32px">
 <h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:600;color:#F7F5F0">Put it on Furhat</h3>
-<p style="font-size:26px;line-height:1.4;color:#C9D3E6">Send the answer to request_speak_text().</p>
+<p style="font-size:26px;line-height:1.4;color:#C9D3E6">Realtime API or a Kotlin skill: Part 2.</p>
 </div>
 </div>
 <div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;flex-direction:row;justify-content:space-between">
 <p style="font-size:24px;color:#6A7085">Voice RAG Avatar · Lab E</p>
 <p style="font-size:24px;color:#6A7085">13</p>
 </div>
-<aside>For fast finishers. Tuning retrieval is the most instructive: tiny chunks lose context, huge chunks dilute the match. Latency connects to the KPIs from the earlier labs: transcribe, answer and speech each add time. The last card ties back to the robot: RAG answers can be spoken by Furhat through the Realtime API, using request_speak_text from the async bridge in the earlier labs, with the avatar replaced by the robot’s own face.</aside>
+<aside>For fast finishers. Tuning retrieval is the most instructive: tiny chunks lose context, huge chunks dilute the match. Latency connects to the KPIs from the earlier labs: transcribe, answer and speech each add time. The last card ties back to the robot: RAG answers can be spoken by Furhat through the Realtime API, using request_speak_text from the async bridge in the earlier labs, with the avatar replaced by the robot’s own face. Part 2 of this deck does exactly that, with a local LLM.</aside>
 </section>
 </div>
 <div class="frame"><section class="slide" id="troubleshooting" data-transition="fade" style="background:#F7F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px 160px;display:flex;flex-direction:column;gap:48px">
@@ -467,15 +467,192 @@
 <aside>These six cover almost every problem seen in class. The index lives in memory, so reloading the page empties it; students often forget to click Ingest again. Scanned PDFs are pictures of text, so pypdf extracts nothing from them. The full troubleshooting table, with Windows specifics, is in the README.</aside>
 </section>
 </div>
+<div class="frame"><section class="slide" id="part2" data-transition="fade" style="background:#14213D;color:#F7F5F0;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F08A4B">Part 2 · Furhat GenAI lab</p>
+<h1 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:120px;font-weight:700;line-height:1.05;color:#F7F5F0">Same brain, <span style="color:#F08A4B">a real face</span></h1>
+<p style="font-size:44px;line-height:1.3;color:#C9D3E6;width:1400px">Move the assistant onto Furhat with a local LLM on Ollama: no API key, no token costs, and your documents stay on your machine.</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#C9D3E6">furhat-ollama/ · furhat-ollama-skill/ · furhat-turn-taking/</p>
+<aside>Part 2 takes the same retrieve, answer, speak loop and puts it on the robot. Two changes: the LLM runs locally on Ollama instead of OpenAI, and Furhat's own microphone, voice and face replace the browser and the avatar. Three folders in the repo hold the code, and a guide in guides/ introduces Kotlin skills and the Realtime API.</aside>
+</section>
+</div>
+<div class="frame"><section class="slide" id="three-ways" data-transition="fade" style="background:#F7F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B94E17">Part 2 · Furhat</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#14213D">Three ways to program Furhat</h2>
+</div>
+<table style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:28px;color:#14213D">
+<tr><th style="width:16%"></th><th style="width:24%">Creator</th><th style="width:30%">Kotlin skill</th><th style="width:30%">Realtime API</th></tr>
+<tr><td><b>You write</b></td><td>Prompts in a web UI</td><td>A Kotlin program (.skill file)</td><td>Any language: JSON over a WebSocket</td></tr>
+<tr style="background:#EFEBE3"><td><b>Your code runs</b></td><td>Furhat’s skill + cloud LLM</td><td>Inside FurhatOS</td><td>Outside, on any computer</td></tr>
+<tr><td><b>LLM</b></td><td>Furhat’s choice</td><td>Any, e.g. Ollama</td><td>Any, e.g. Ollama</td></tr>
+<tr style="background:#EFEBE3"><td><b>Best for</b></td><td>No-code demos</td><td>Standalone robot apps</td><td>Python, prototypes</td></tr>
+</table>
+<p style="font-size:30px;line-height:1.4;color:#4A5568">Read first: <b style="color:#14213D">guides/intro-kotlin-skills-and-realtime-api.md</b></p>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;flex-direction:row;justify-content:space-between">
+<p style="font-size:24px;color:#6A7085">Furhat + local LLM · Lab E</p>
+<p style="font-size:24px;color:#6A7085">16</p>
+</div>
+<aside>Creator is what students have used so far: no code, Furhat's cloud model. To bring our own brain we write code, and there are two ways in. A Kotlin skill runs inside FurhatOS, the same way Creator skills do, and can be uploaded to the robot. The Realtime API is a WebSocket on port 9000 that any program can drive from outside, which is the natural fit for Python. The intro guide in the repo covers both, with side-by-side examples.</aside>
+</section>
+</div>
+<div class="frame"><section class="slide" id="brain-body" data-transition="fade" style="background:#F7F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B94E17">Part 2 · Furhat</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#14213D">Brain and body</h2>
+</div>
+<table style="font-family:'IBM Plex Sans', Arial, sans-serif;font-size:30px;color:#14213D">
+<tr><th style="width:18%">Job</th><th style="width:38%">This lab (app.py)</th><th style="width:44%">On Furhat</th></tr>
+<tr><td><b>Hear</b></td><td>Browser mic + OpenAI transcribe</td><td>Furhat’s microphone and speech recognition</td></tr>
+<tr style="background:#EFEBE3"><td><b>Retrieve</b></td><td>OpenAI embeddings</td><td>Ollama · nomic-embed-text</td></tr>
+<tr><td><b>Answer</b></td><td>gpt-4o-mini</td><td>Ollama · llama3.2</td></tr>
+<tr style="background:#EFEBE3"><td><b>Speak</b></td><td>OpenAI TTS + SVG avatar</td><td>Furhat’s voice and face</td></tr>
+</table>
+<p style="font-size:32px;line-height:1.4;color:#4A5568"><b style="color:#14213D">Ollama</b> replaces the brain. <b style="color:#14213D">The robot</b> replaces the microphone and the avatar.</p>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;flex-direction:row;justify-content:space-between">
+<p style="font-size:24px;color:#6A7085">Furhat + local LLM · Lab E</p>
+<p style="font-size:24px;color:#6A7085">17</p>
+</div>
+<aside>Compare the jobs. Retrieval and answering stay exactly the same idea, but run on Ollama on your own computer: nomic-embed-text for embeddings and llama3.2 for answers. Hearing and speaking move to the robot, which has its own speech recognition and voice, and a face that moves. One caveat for privacy discussions: Furhat's speech recognition may use a cloud service, so the setup is not fully offline even though the LLM is.</aside>
+</section>
+</div>
+<div class="frame"><section class="slide" id="connect" data-transition="fade" style="background:#F7F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B94E17">Part 2 · Furhat</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#14213D">Two ways to connect your code</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;display:flex"><div style="display:flex;flex-direction:column;gap:16px;background:#FFFDF9;border:1px solid #E4DFD5;border-radius:20px;padding:36px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:24px;font-weight:700;color:#B94E17">furhat-ollama/</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600;line-height:1.15;">Realtime API</h3>
+<pre style="margin:0;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.5;background:#14213D;color:#F7F5F0;border-radius:12px;padding:20px 24px;white-space:pre">→ request.listen.start
+← response.hear.end {&quot;text&quot;: …}
+→ request.speak.text {&quot;text&quot;: answer}</pre>
+<p style="font-size:28px;line-height:1.4;color:#4A5568">Your Python program talks to Furhat over a WebSocket on port 9000.</p>
+</div></div>
+<div style="flex:1;display:flex"><div style="display:flex;flex-direction:column;gap:16px;background:#14213D;border-radius:20px;padding:36px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:24px;font-weight:700;color:#F08A4B">furhat-ollama-skill/</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600;line-height:1.15;color:#F7F5F0;">Kotlin skill</h3>
+<pre style="margin:0;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.5;background:#0E172B;color:#F7F5F0;border-radius:12px;padding:20px 24px;white-space:pre">onResponse {
+  val reply = call {
+    Brain.answer(it.text)
+  } as String
+  furhat.ask(reply)
+}</pre>
+<p style="font-size:28px;line-height:1.4;color:#C9D3E6">Your code runs inside FurhatOS. No Realtime API needed; upload the .skill to the robot.</p>
+</div></div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;flex-direction:row;justify-content:space-between">
+<p style="font-size:24px;color:#6A7085">Furhat + local LLM · Lab E</p>
+<p style="font-size:24px;color:#6A7085">18</p>
+</div>
+<aside>Same flower-shop assistant, two ways in. On the left, the Python app sends JSON events: start listening, receive the recognised text in response.hear.end, send the answer in request.speak.text. On the right, the Kotlin skill reacts to onResponse, calls Ollama inside call { } so the robot doesn't freeze while the model thinks, and speaks with furhat.ask, which also listens for the next question. Both are working examples in the repo.</aside>
+</section>
+</div>
+<div class="frame"><section class="slide" id="stages" data-transition="fade" style="background:#F7F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B94E17">Part 2 · Furhat</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#14213D">Run it in three stages</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;display:flex"><div style="display:flex;flex-direction:column;gap:16px;background:#FFFDF9;border:1px solid #E4DFD5;border-radius:20px;padding:36px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:24px;font-weight:700;color:#B94E17">STAGE 1</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600;line-height:1.15;">Demo mode</h3>
+<p style="font-size:28px;line-height:1.4;color:#4A5568">Terminal only. No robot, no Realtime API.<br><br><code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">python furhat_ollama.py</code></p>
+</div></div>
+<div style="flex:1;display:flex"><div style="display:flex;flex-direction:column;gap:16px;background:#FFFDF9;border:1px solid #E4DFD5;border-radius:20px;padding:36px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:24px;font-weight:700;color:#B94E17">STAGE 2</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600;line-height:1.15;">SDK on your Mac</h3>
+<p style="font-size:28px;line-height:1.4;color:#4A5568">Virtual Furhat. Stop Creator skills first.<br><br><code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">--mode furhat</code></p>
+</div></div>
+<div style="flex:1;display:flex"><div style="display:flex;flex-direction:column;gap:16px;background:#14213D;border-radius:20px;padding:36px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:24px;font-weight:700;color:#F08A4B">STAGE 3</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600;line-height:1.15;color:#F7F5F0;">Real robot</h3>
+<p style="font-size:28px;line-height:1.4;color:#C9D3E6">Set FURHAT_HOST and FURHAT_KEY. Allow network access with authentication.</p>
+</div></div>
+</div>
+<p style="font-size:32px;line-height:1.4;color:#4A5568">Do most of the work in stage 1: the Realtime API has a cost.</p>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;flex-direction:row;justify-content:space-between">
+<p style="font-size:24px;color:#6A7085">Furhat + local LLM · Lab E</p>
+<p style="font-size:24px;color:#6A7085">19</p>
+</div>
+<aside>Work in stages. Demo mode runs the whole brain in a terminal, so students can test answers without touching the robot or the Realtime API. Stage 2 uses the virtual Furhat in the SDK on the same machine: the Realtime API accepts local programs by default, but any running Creator skill must be stopped first or two brains will answer. Stage 3 is the robot: enable local-network access with authentication in its web interface and set FURHAT_HOST and FURHAT_KEY.</aside>
+</section>
+</div>
+<div class="frame"><section class="slide" id="knobs" data-transition="fade" style="background:#F7F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B94E17">Turn-taking lab</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#14213D">Four knobs for <i>when</i> the robot talks</h2>
+</div>
+<p style="font-size:32px;line-height:1.4;color:#4A5568;margin-top:-8px">Robots feel awkward less because of what they say than when they say it.</p>
+<div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:24px">
+<div style="display:flex;flex-direction:column;gap:16px;background:#FFFDF9;border:1px solid #E4DFD5;border-radius:20px;padding:36px;gap:12px;padding:32px"><h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">Streaming</h3><p style="font-size:26px"><code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">--stream</code></p><p style="font-size:28px;line-height:1.4;color:#4A5568">Speak the first sentence while the LLM writes the rest.</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;background:#FFFDF9;border:1px solid #E4DFD5;border-radius:20px;padding:36px;gap:12px;padding:32px"><h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">Filler</h3><p style="font-size:26px"><code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">--filler</code></p><p style="font-size:28px;line-height:1.4;color:#4A5568">“Hmm, let me think.” starts at once, but delays the real answer.</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;background:#FFFDF9;border:1px solid #E4DFD5;border-radius:20px;padding:36px;gap:12px;padding:32px"><h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">Barge-in</h3><p style="font-size:26px"><code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">--barge-in</code></p><p style="font-size:28px;line-height:1.4;color:#4A5568">Let users interrupt. Without it, interruptions are lost.</p></div>
+<div style="display:flex;flex-direction:column;gap:16px;background:#FFFDF9;border:1px solid #E4DFD5;border-radius:20px;padding:36px;gap:12px;padding:32px"><h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">End-of-speech timeout</h3><p style="font-size:26px"><code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">--end-speech-timeout 0.5</code></p><p style="font-size:28px;line-height:1.4;color:#4A5568">Short cuts people off. Long leaves awkward silence.</p></div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;flex-direction:row;justify-content:space-between">
+<p style="font-size:24px;color:#6A7085">Furhat + local LLM · Lab E</p>
+<p style="font-size:24px;color:#6A7085">20</p>
+</div>
+<aside>The turn-taking lab is about timing, not content. Four settings, each a command-line flag. Streaming speaks each sentence as soon as the model writes it. A filler fills the silence but pushes the real answer back, because the robot speaks one thing at a time. Barge-in keeps Furhat listening while it talks so users can interrupt. The end-of-speech timeout is how much silence means the user has finished: too short and the robot cuts people off mid-thought, too long and every exchange has an awkward pause.</aside>
+</section>
+</div>
+<div class="frame"><section class="slide" id="streaming-result" data-transition="fade" style="background:#F7F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B94E17">Turn-taking lab</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#14213D">Streaming: the robot starts 4 seconds sooner</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:28px;margin-top:16px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:260px;font-size:32px;font-weight:600;text-align:right">Full answer first</p><div style="position:relative;width:1300px;height:72px;display:flex"><div style="width:1196px;height:72px;background:#D9D3C7;border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px"><span style="font-size:26px;font-weight:600;color:#14213D">4.6 s</span></div><div style="flex:1;height:72px;background:#2F6DB5;border-radius:0 8px 8px 0"></div></div></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:260px;font-size:32px;font-weight:600;text-align:right">Streaming</p><div style="position:relative;width:1300px;height:72px;display:flex"><div style="width:104px;height:72px;background:#D9D3C7;border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px"><span style="font-size:26px;font-weight:600;color:#14213D">0.4 s</span></div><div style="flex:1;height:72px;background:#2F6DB5;border-radius:0 8px 8px 0"></div></div></div>
+<div style="display:flex;flex-direction:row;gap:32px"><div style="width:260px"></div><div style="position:relative;width:1300px;height:30px"><span style="position:absolute;left:0px;transform:translateX(-50%);white-space:nowrap;font-size:24px;color:#6A7085">0 s</span><span style="position:absolute;left:260px;transform:translateX(-50%);white-space:nowrap;font-size:24px;color:#6A7085">1 s</span><span style="position:absolute;left:520px;transform:translateX(-50%);white-space:nowrap;font-size:24px;color:#6A7085">2 s</span><span style="position:absolute;left:780px;transform:translateX(-50%);white-space:nowrap;font-size:24px;color:#6A7085">3 s</span><span style="position:absolute;left:1040px;transform:translateX(-50%);white-space:nowrap;font-size:24px;color:#6A7085">4 s</span><span style="position:absolute;left:1300px;transform:translateX(-50%);white-space:nowrap;font-size:24px;color:#6A7085">5 s</span></div></div>
+</div>
+<div style="display:flex;flex-direction:row;gap:40px;align-items:center">
+<p style="font-size:28px;color:#4A5568"><span style="display:inline-block;width:28px;height:28px;background:#D9D3C7;border-radius:6px;vertical-align:middle;margin-right:12px"></span>Silence</p>
+<p style="font-size:28px;color:#4A5568"><span style="display:inline-block;width:28px;height:28px;background:#2F6DB5;border-radius:6px;vertical-align:middle;margin-right:12px"></span>Robot talking</p>
+<p style="font-size:26px;color:#6A7085">Measured in the lab: a long answer from llama3 (8B) on a MacBook, from the end of the question.</p>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;flex-direction:row;justify-content:space-between">
+<p style="font-size:24px;color:#6A7085">Furhat + local LLM · Lab E</p>
+<p style="font-size:24px;color:#6A7085">21</p>
+</div>
+<aside>These are real numbers from testing the lab: a long question answered by llama3 on a MacBook. Waiting for the full answer meant 4.6 seconds of silence; streaming started the robot talking after 0.4 seconds, as soon as the first sentence was ready. For short answers the difference almost disappears, which is a good question for students: when does streaming matter? The risk to discuss is that a spoken sentence can't be taken back if the model would have corrected it later.</aside>
+</section>
+</div>
+<div class="frame"><section class="slide" id="tt-lab" data-transition="fade" style="background:#F7F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B94E17">Turn-taking lab</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#14213D">Your turn: tune the timing</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:40px">
+<div style="flex:1.6;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:row;gap:20px;align-items:baseline"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:700;color:#B94E17;width:36px">1</p><p style="font-size:28px;line-height:1.45"><b>Stream or not.</b> <code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">python turn_taking.py --no-stream</code> then <code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">--stream</code></p></div>
+<div style="display:flex;flex-direction:row;gap:20px;align-items:baseline"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:700;color:#B94E17;width:36px">2</p><p style="font-size:28px;line-height:1.45"><b>Add a filler.</b> <code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">--filler</code>. Compare “answer starts”.</p></div>
+<div style="display:flex;flex-direction:row;gap:20px;align-items:baseline"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:700;color:#B94E17;width:36px">3</p><p style="font-size:28px;line-height:1.45"><b>Interrupt.</b> Type while the robot talks. Then try <code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">--no-barge-in</code>.</p></div>
+<div style="display:flex;flex-direction:row;gap:20px;align-items:baseline"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:700;color:#B94E17;width:36px">4</p><p style="font-size:28px;line-height:1.45"><b>Fake Furhat.</b> <code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">python fake_furhat.py</code> + <code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">--mode furhat</code> with <code style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:0.85em;background:#E7EEF7;color:#1F4E85;padding:2px 10px;border-radius:8px;white-space:nowrap">--end-speech-timeout 0.5 / 1 / 2</code></p></div>
+<p style="font-size:26px;line-height:1.4;color:#6A7085">Every answer is logged to turns.csv. Change one setting at a time.</p>
+</div>
+<div style="flex:1;display:flex"><div style="display:flex;flex-direction:column;gap:16px;background:#14213D;border-radius:20px;padding:36px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600;line-height:1.15;color:#F7F5F0;">Discuss</h3>
+<p style="font-size:28px;line-height:1.4;color:#C9D3E6">Which setting changed the feel most?<br><br>When does a filler get annoying?<br><br>How could the robot tell an interruption from a cough?</p>
+</div></div>
+</div>
+<div style="position:absolute;left:128px;right:128px;bottom:64px;display:flex;flex-direction:row;justify-content:space-between">
+<p style="font-size:24px;color:#6A7085">Furhat + local LLM · Lab E</p>
+<p style="font-size:24px;color:#6A7085">22</p>
+</div>
+<aside>Give about 20 minutes. Steps 1 to 3 run in demo mode with only Ollama: students type while the robot prints its answer at speaking speed, which is enough to feel barge-in. Step 4 uses the fake Furhat in the folder, which plays a scripted user and prints every Realtime API message, so students can see the protocol and try the end-of-speech timeout without a robot. If a robot or the SDK is available, finish there: real speech recognition shows whether barge-in triggers on the robot's own voice or on a cough. The README has tables to fill in and six experiments.</aside>
+</section>
+</div>
 <div class="frame"><section class="slide" id="wrap" data-transition="fade" style="background:#14213D;color:#F7F5F0;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
 <p style="font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F08A4B">Wrap-up</p>
 <h1 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:120px;font-weight:700;line-height:1.05;color:#F7F5F0">Retrieve. Answer. <span style="color:#F08A4B">Speak.</span></h1>
-<p style="font-size:44px;line-height:1.3;color:#C9D3E6;width:1300px">Grounded answers from your own documents, by voice, in about 200 lines of Python.</p>
+<p style="font-size:44px;line-height:1.3;color:#C9D3E6;width:1300px">Grounded answers from your own documents, by voice, then on a robot that knows when to talk.</p>
 <div style="display:flex;flex-direction:row;gap:48px;align-items:center">
 <p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#F7F5F0">github.com/iportilla/furhat-rag</p>
 <p style="font-size:32px;font-weight:600;color:#F08A4B">Questions?</p>
 </div>
-<aside>Recap: retrieval keeps the model honest, embeddings make retrieval possible, and speech in and out turns a chatbot into a conversation partner. The same three steps are what you will plug into the Furhat robot. Everything — code, README, setup for Mac and Windows — is in the repo.</aside>
+<aside>Recap: retrieval keeps the model honest, embeddings make retrieval possible, and speech in and out turns a chatbot into a conversation partner. Part 2 plugged the same three steps into Furhat with a local LLM, and the turn-taking lab tuned when the robot speaks. Everything — code, README, setup for Mac and Windows — is in the repo.</aside>
 </section>
 </div>
 <script>
