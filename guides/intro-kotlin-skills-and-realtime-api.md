@@ -307,6 +307,10 @@ A practical path for a class or a project:
 
 ---
 
+## Next: the turn-taking lab
+
+[`furhat-turn-taking/`](../furhat-turn-taking) puts the Realtime API to work: measure how long the robot takes to answer, stream answers sentence by sentence, add fillers, let users interrupt (barge-in), and tune the end-of-speech timeout. It includes a fake Furhat, so it runs without a robot.
+
 ## Further reading
 
 - Furhat Realtime API docs: <https://docs.furhat.io/realtime-api/intro>

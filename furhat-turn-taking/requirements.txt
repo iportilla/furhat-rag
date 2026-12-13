@@ -1,0 +1,2 @@
+python-dotenv
+websockets>=12   # furhat mode and the fake Furhat
