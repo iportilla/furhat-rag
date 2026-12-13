@@ -2,14 +2,23 @@
 
 This is a small Python app that answers questions from your own documents. It works like a Furhat Creator skill, except the AI runs on **your own machine with [Ollama](https://ollama.com)**: no OpenAI key, no token costs, and your documents stay on your machine.
 
-It runs in two modes:
+It runs in two modes, and Furhat mode can drive either the virtual Furhat in the SDK or a real robot:
 
 | Mode | Command | Needs | Use it for |
 |---|---|---|---|
 | **Demo** (default) | `python furhat_ollama.py` | Ollama only | Building and testing the RAG side, and classroom demos without a robot. **Does not use the Realtime API.** |
-| **Furhat** | `python furhat_ollama.py --mode furhat` | Ollama, plus a Furhat robot or SDK with the Realtime API enabled | The real thing: Furhat listens, your code thinks, Furhat answers out loud |
+| **Furhat, SDK on your Mac** | `python furhat_ollama.py --mode furhat` | Ollama, plus the Furhat SDK running on the same machine | Rehearsing with a talking face: the virtual Furhat listens through your mic and speaks the answers |
+| **Furhat, real robot** | `python furhat_ollama.py --mode furhat` (with `FURHAT_HOST` set to the robot's IP) | Ollama, plus a robot with the Realtime API enabled for your network | The real thing: Furhat listens, your code thinks, Furhat answers out loud |
 
-The Realtime API has a cost, so do all your development in demo mode and switch to Furhat mode only for the final run. The RAG code (`Brain` in `furhat_ollama.py`) is the same in both modes, so what works in demo mode works on the robot.
+The Realtime API has a cost, so move through three stages and only reach the robot for the final run:
+
+```mermaid
+flowchart LR
+    A["1. Demo mode<br/>terminal only<br/>no Realtime API"] -->|"answers look right"| B["2. SDK on your Mac<br/>virtual Furhat<br/>FURHAT_HOST=localhost"]
+    B -->|"conversation flows"| C["3. Real robot<br/>FURHAT_HOST=robot IP<br/>+ FURHAT_KEY"]
+```
+
+Check with Furhat whether your SDK licence includes Realtime API use or bills it like the robot. The SDK starting the service on port 9000 shows it is running, not that its use is free. The RAG code (`Brain` in `furhat_ollama.py`) is the same in both modes, so what works in demo mode works on the robot.
 
 > This folder is self-contained (its own requirements, `.env` and sample docs) so it can be moved to its own repository later. It does not use any files from the parent `furhat-rag` project.
 
@@ -189,6 +198,31 @@ flowchart TD
     K --> R
 ```
 
+### Stage 2: the SDK on your Mac (no robot)
+
+The Furhat SDK runs FurhatOS on your Mac, including the Realtime API on port 9000 and the virtual Furhat face. Because the app and the SDK are on the same machine, the API's default "this machine only" access is enough.
+
+```mermaid
+flowchart LR
+    subgraph Mac["Your Mac"]
+        App["furhat_ollama.py"] <-->|"ws://localhost:9000/v1/events"| SDK["Furhat SDK<br/>Realtime API :9000"]
+        SDK --> V["🙂 Virtual Furhat<br/>Mac mic + speakers"]
+        App <-->|"localhost:11434"| O["Ollama"]
+        CS["Creator skill :7973"]:::off
+    end
+    SDK -.->|"speech recognition<br/>HTTPS 443"| Cloud["☁️ Cloud speech service"]
+    classDef off stroke-dasharray: 5 5,color:#888
+```
+
+1. Start the Furhat SDK and open the virtual Furhat.
+2. **Stop any running skill, such as a Creator skill** (for example `Creator-limited-march`, which serves the AI Creator on port 7973). Otherwise the skill and this app both listen and answer, and two brains fight over one face.
+3. Keep the defaults in `.env`: `FURHAT_HOST=localhost` and an empty `FURHAT_KEY`.
+4. Run `python furhat_ollama.py --mode furhat`, then talk to your Mac.
+
+Know what stays local: Ollama writes every answer and your documents never leave the Mac, but the SDK's speech recognition may use a cloud service. A port audit of the SDK showed it connecting to Google speech and Microsoft Azure on port 443. So this stage is not fully offline.
+
+### Stage 3: the real robot
+
 1. Start the Furhat SDK, or power on the robot.
 2. Make sure the Realtime API is enabled (on the robot or SDK's port 9000). By default it accepts **only clients on the same machine**:
    - **SDK on your laptop:** leave `FURHAT_HOST=localhost`.
@@ -212,6 +246,7 @@ Tip: open `http://FURHAT_HOST:9000/` in a browser to try the Realtime API playgr
 | `Cannot reach Ollama at http://localhost:11434` | Start Ollama (open the app, or `ollama serve`). |
 | `Ollama error 404 ... ollama pull ...` | The model isn't downloaded; run the two `ollama pull` commands. |
 | `Cannot reach Furhat at ...:9000` | Check `FURHAT_HOST`, that the SDK or robot is running, that the Realtime API is on, and that its access scope allows your machine. |
+| Two voices answer, or the robot answers things the documents don't say | A Creator skill (or another skill) is still running. Stop it in the SDK or robot web interface. |
 | `Furhat refused the key` | `FURHAT_KEY` doesn't match the key in the web interface. |
 | Robot answers slowly | Use a smaller `CHAT_MODEL`, or run Ollama on a machine with a GPU. |
 | Answers ignore the documents | Check the `sources:` line in demo mode; add or split documents so the answer is in one chunk. |
