@@ -20,6 +20,8 @@ flowchart LR
 
 Check with Furhat whether your SDK licence includes Realtime API use or bills it like the robot. The SDK starting the service on port 9000 shows it is running, not that its use is free. The RAG code (`Brain` in `furhat_ollama.py`) is the same in both modes, so what works in demo mode works on the robot.
 
+> Want to skip the Realtime API altogether? [`../furhat-ollama-skill`](../furhat-ollama-skill) does the same thing as a Kotlin skill that runs inside FurhatOS.
+
 > This folder is self-contained (its own requirements, `.env` and sample docs) so it can be moved to its own repository later. It does not use any files from the parent `furhat-rag` project.
 
 ---

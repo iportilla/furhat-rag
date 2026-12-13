@@ -1,0 +1,5 @@
+.gradle/
+build/
+*.skill
+.idea/
+.DS_Store
