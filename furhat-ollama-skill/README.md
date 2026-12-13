@@ -12,6 +12,8 @@ This is a Furhat **skill** (a Kotlin program that runs inside FurhatOS) that ans
 
 A skill behaves the same way on the virtual Furhat in the SDK and on a real robot, so you can rehearse the whole interaction on your Mac (listening, speaking, gestures and turn-taking) and then deploy the identical `.skill` file to the robot.
 
+> New to Kotlin skills? Start with [the intro to Kotlin skills and the Realtime API](../guides/intro-kotlin-skills-and-realtime-api.md).
+
 > **Status (Dec 13, 2026):** the build and the console test pass. Running on the SDK and on a robot hasn't been tested yet.
 
 > This folder is self-contained (its own Gradle build, config and sample document) so it can be moved to its own repository later.
