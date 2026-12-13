@@ -1,0 +1,4 @@
+numpy
+pypdf
+python-dotenv
+websockets>=12   # only used in --mode furhat
