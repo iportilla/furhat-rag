@@ -16,6 +16,8 @@ A simple web app where you upload documents and then **talk** to an animated ava
 
 🤖 **Next: Furhat with a local LLM.** [guides/intro-kotlin-skills-and-realtime-api.md](guides/intro-kotlin-skills-and-realtime-api.md) introduces Kotlin skills and the Realtime API; [furhat-ollama/](furhat-ollama) and [furhat-ollama-skill/](furhat-ollama-skill) are working examples of each, using Ollama. Then try the [turn-taking lab](furhat-turn-taking): streaming, fillers, barge-in and end-of-speech timing.
 
+🎭 **No code? Start with the [Furhat Creator lab](furhat-creator-lab).** Build a robot that answers questions about 43 articles on social robots, then check its answers against the sources.
+
 📊 **Lab slides:** [slides/voice-rag-avatar-lab.pdf](slides/voice-rag-avatar-lab.pdf), with speaker notes in [slides/README.md](slides/README.md).
 
 Both use the same setup, `.env` file and packages. See [Lab 1: Ask your PDF](#lab-1-ask-your-pdf) for the simpler app; the rest of this README describes the avatar app.

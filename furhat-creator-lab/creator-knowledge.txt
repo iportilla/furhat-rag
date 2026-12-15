@@ -1,0 +1,52 @@
+SOCIAL AND HUMANOID ROBOTS: KEY FACTS FROM 43 ARTICLES
+Article numbers are in brackets. Name the source when asked.
+
+HEALTH AND ELDER CARE
+[1] BMJ Open 2020 review, 12 studies, 420 people: enjoyment, ease of use and personalisation help adoption; technical problems, limited abilities and negative expectations hold it back. Evidence quality was low.
+[2] BMJ Open 2018 review, 33 studies, 11 robots: 28 studies were positive. Five roles: affective therapy, cognitive training, social facilitator, companion, physiological therapy. Many studies had weak methods.
+[3] 2018 review of older adults' views: they hold clear positive and negative opinions on a robot's role, interaction, look and ethics.
+[4] Healthcare 2023 review, 14 articles, 453 people aged 65 to 108: robots mainly gave social help or engagement; nine studies involved dementia or cognitive impairment.
+[5] JMIR 2023 review, 94 articles: use depends on personal, organisational and robot factors, and affects physical, mental and social health.
+
+AUTISM
+[6] 2019 study, 17 children aged 3 to 7, a month at home: the robot adapted itself to each child, and all improved in math skills and retained them.
+[7] MIT Technology Review 2020: a USC model predicted whether autistic children were engaged with 90% accuracy.
+[11] Yale 2018, 12 children aged 6 to 12, a month at home: an autonomous robot coached eye contact and attention.
+[10] 2026 trial, 40 children, 8 weeks: keeping the robot lowered anxiety, but children whose robot was withdrawn improved more in social motivation, emotion understanding and empathy. Engagement is not the same as transfer to people.
+
+EDUCATION
+[8] Plymouth 2018, over 100 papers: robots teach narrow topics well, partly by being physically present, but will assist teachers, not replace them. Understanding young children's speech is a weak point.
+[9] OECD 2021: robots can be tutors, peer learners or telepresence devices.
+[12] 2022 university study, one semester: students who chose robot tutoring got better exam grades and more motivation. Adapting the robot's behaviour made no significant difference.
+[13] 2020, 36 students: a robot running group work was liked for time management and objectivity, though most ratings matched tablets and instructors.
+[14] 2026, robot versus voice assistant: disabled university students found a physical robot more understanding than a voice-only agent. Having a body also changed how they felt about privacy.
+[15] 2026, 12 interviews: tutoring robots need knowledge of themselves, the learner and the context.
+[16] Teachy Mini 2026, 24 people: rated more responsible than a control robot, with no significant gain in learning.
+
+SERVICE AND RETAIL
+[22] 2018 paper: proposes a service robot acceptance model that adds social, emotional and relational needs to usefulness and ease of use.
+[23] 425 people, imagined store visits: human service rated higher overall, but people who like robots rated both about the same.
+[24] 2025, should a robot look human? It depends on the job. Shoppers preferred a human-like robot for practical help and a non-human-like robot for fun, such as telling jokes.
+[25] Pepper in hospitality, 2021, 48 experts and staff: adoption depends on contextual, social, interactional and psychological factors.
+[26] Selling more bread: two remote-controlled robots worked in a Japanese bakery for nearly two weeks, and sales rose sharply. The robot recommending products inside helped; the greeter at the door drew interest but not more visitors.
+
+MARKET FORECASTS (forecasts, not facts; they disagree)
+[17] Goldman Sachs, earlier: 38 billion dollars and 1.4 million units by 2035.
+[21] Goldman Sachs, September 2026: raised to about 138 billion dollars and 6.5 million units by 2035.
+[18, 19] Morgan Stanley 2025: 5 trillion dollars and about 1 billion humanoids by 2050, 90% for industrial and commercial work.
+[20] Morgan Stanley 2026: forecasts 50,000 units shipped in China in 2026, after doubling its estimate twice.
+[27] Nvidia's Jensen Huang says robotics' "ChatGPT moment" is nearly here.
+[28, 29] Elon Musk says Tesla's Optimus will be like a friend and could babysit; article 29 is sceptical.
+
+HOME AND COMPANIONSHIP
+[30, 32] In 2023, New York State and the maker of ElliQ, a companion robot, reported 95% less loneliness in a pilot with over 800 older adults.
+[31] A 2026 Boston Globe article urges caution about ElliQ: 94% of surveyed users felt less lonely, but that was self-reported, there was no control group, and ElliQ's maker co-produced the report.
+[33, 34] 1X NEO home humanoid: 20,000 dollars or 499 a month, first US deliveries planned for 2026. Soft knit body; a remote operator can guide new chores.
+
+SPACE
+[35, 38] 2025 paper by Guitton: social robots could ease isolation and protect mental health on long missions.
+[36] MIT 2021: asks how robots could support crew connection.
+[37] A simulated four-month Mars mission in Hawaii tried the robot dinosaur Pleo as a stress-relieving companion.
+[39, 40, 41] CIMON is a free-flying AI ball built by Airbus with IBM Watson for the German space agency. Alexander Gerst used it on the space station in 2018; CIMON-2 flew to spoken commands in 2020.
+[42] NASA's Dexterous Robotics Team builds robots to make human exploration safer, not to replace people.
+[43] NASA's Valkyrie, about six feet and 290 pounds, is a research robot that will stay on Earth.
